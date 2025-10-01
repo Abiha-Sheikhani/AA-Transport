@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import emailjs from 'emailjs-com'; // ✅ ADD THIS IMPORT
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -7,6 +8,15 @@ const Contact = () => {
     route: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
+
+  // ✅ YOUR CREDENTIALS ARE CORRECT
+  const EMAILJS_CONFIG = {
+    SERVICE_ID: 'service_jqli60e',      
+    TEMPLATE_ID: 'template_xolpbsf',   
+    PUBLIC_KEY: 'GQeDN2o3uqB4A3ZaA'       
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -15,10 +25,40 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => { // ✅ CHANGE TO async FUNCTION
     e.preventDefault();
-    alert('Thank you for your inquiry! We will contact you soon.');
-    setFormData({ name: '', phone: '', route: '', message: '' });
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      const templateParams = {
+        from_name: formData.name,
+        from_phone: formData.phone,
+        from_route: formData.route,
+        message: formData.message,
+        to_email: 'jawedsheikhani45@gmail.com',
+        date: new Date().toLocaleString()
+      };
+
+      // ✅ ACTUALLY SEND THE EMAIL
+      await emailjs.send(
+        EMAILJS_CONFIG.SERVICE_ID,
+        EMAILJS_CONFIG.TEMPLATE_ID,
+        templateParams,
+        EMAILJS_CONFIG.PUBLIC_KEY
+      );
+
+      setSubmitStatus('success');
+      setFormData({ name: '', phone: '', route: '', message: '' });
+      
+      setTimeout(() => setSubmitStatus(null), 5000);
+    } catch (error) {
+      console.error('Error sending email:', error);
+      setSubmitStatus('error');
+      setTimeout(() => setSubmitStatus(null), 5000);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -142,12 +182,34 @@ const Contact = () => {
                 ></textarea>
               </div>
 
+              {/* ✅ UPDATED BUTTON WITH LOADING STATE */}
               <button
                 type="submit"
-                className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors hover-scale"
+                disabled={isSubmitting}
+                className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors hover-scale disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Send Message
+                {isSubmitting ? (
+                  <span className="flex items-center justify-center">
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                    Sending...
+                  </span>
+                ) : (
+                  'Send Message'
+                )}
               </button>
+
+              {/* ✅ STATUS MESSAGES */}
+              {submitStatus === 'success' && (
+                <div className="p-4 bg-green-500 text-white rounded-lg text-center animate-fade-in">
+                  ✅ Thank you! Your message has been sent successfully. We'll contact you soon.
+                </div>
+              )}
+
+              {submitStatus === 'error' && (
+                <div className="p-4 bg-red-500 text-white rounded-lg text-center animate-fade-in">
+                  ❌ Sorry, there was an error sending your message. Please try again or contact us directly.
+                </div>
+              )}
             </form>
           </div>
         </div>

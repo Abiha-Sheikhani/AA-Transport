@@ -496,21 +496,111 @@ body {
   transform: translateY(-1px);
 }
 
-/* Text Glow */
+/* FIX FOR WHITE TEXT ISSUE - ADD THIS TO YOUR CSS */
+.text-gray-800 {
+  color: #1f2937 !important;
+}
+
+.text-gray-700 {
+  color: #374151 !important;
+}
+
+.text-gray-600 {
+  color: #4b5563 !important;
+}
+
+.text-gray-900 {
+  color: #111827 !important;
+}
+
+/* Ensure service card text is visible */
+.service-card h3 {
+  color: #1f2937 !important;
+  font-weight: 600;
+}
+
+.service-card p {
+  color: #4b5563 !important;
+}
+
+/* Emergency text visibility fix */
+.text-fix {
+  color: #1f2937 !important;
+  font-weight: 600;
+}
+
+.text-fix-light {
+  color: #6b7280 !important;
+}
+/* Text Glow - IMPROVED FOR BETTER VISIBILITY */
 .text-glow {
   text-shadow: 0 0 10px rgba(102, 126, 234, 0.5),
                0 0 20px rgba(102, 126, 234, 0.3),
                0 0 40px rgba(102, 126, 234, 0.1);
 }
 
+/* DARKER TEXT GRADIENTS FOR BETTER VISIBILITY */
+.text-gradient-dark {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+}
+
+.text-gradient-orange {
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+}
+
 /* Stats Counter */
 .counter {
   font-size: 3rem;
   font-weight: 900;
-  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  background: linear-gradient(135deg, #f59e0b, #d97706); /* Darker yellow */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Improved Text Visibility */
+.hero-title {
+  color: #1f2937; /* Dark gray for better contrast */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.dark-text {
+  color: #1f2937 !important;
+  font-weight: 700;
+}
+
+.contrast-text {
+  color: #111827 !important;
+  font-weight: 800;
+}
+
+/* Better Button Contrast */
+.high-contrast-button {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #1f2937;
+  font-weight: 800;
+  border: 2px solid #1f2937;
+}
+
+.high-contrast-button:hover {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #111827;
 }
 
 /* Responsive Design */

@@ -90,7 +90,7 @@ const Gallery = () => {
             <p className="text-green-100">Quick booking confirmation and instant customer support</p>
           </div>
           
-          <div className="bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-3xl p-8 hover-lift">
+          <div className="bg-gradient-to-br from-blue-500 to-purple-600 text-white rounded-3xl p-8 hover-lift">
             <div className="text-4xl mb-4">🎯</div>
             <h3 className="text-2xl font-bold mb-4">Precision Timing</h3>
             <p className="text-orange-100">Accurate pickup and dropoff times for your convenience</p>
